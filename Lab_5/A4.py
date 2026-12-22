@@ -67,3 +67,19 @@ def sravnit_belki(belok1, belok2):
     razlichiya = razlichiya + abs(len(cepochka1) - len(cepochka2))
 
     return razlichiya
+
+def nayti_chastuyu(belok):
+    cepochka = belok[2]
+    bukvy = "ACDEFGHIKLMNPQRSTVWY"
+
+    chastaya_bukva = ""
+    maksimum = 0
+
+    for bukva in bukvy:
+        kolichestvo = cepochka.count(bukva)
+
+        if kolichestvo > maksimum:
+            maksimum = kolichestvo
+            chastaya_bukva = bukva
+
+    return chastaya_bukva, maksimum
