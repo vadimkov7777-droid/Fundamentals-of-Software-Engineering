@@ -33,3 +33,13 @@ if otvet == a * b:
     pravilnye = pravilnye + 1
 else:
     print(f"Неверно! Правильно: {a * b} (Время: {vremya_otveta:.1f} сек)")
+
+srednee_vremya = obshchee_vremya / kolichestvo
+protsent = pravilnye / kolichestvo * 100
+print("=" * 50)
+print("СТАТИСТИКА:")
+print("=" * 50)
+print(f"Общее время: {obshchee_vremya:.1f} секунд")
+print(f"Среднее время на вопрос: {srednee_vremya:.1f} сек")
+print(f"Правильных ответов: {pravilnye}/{kolichestvo}")
+print(f"Процент правильных: {protsent:.1f}%")
