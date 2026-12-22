@@ -15,3 +15,22 @@ def raskodirovat(stroka):
         i = i + 1
 
     return rezultat
+
+def prochitat_belki():
+    belki = []
+
+    file = open("sequences.txt", "r", encoding="utf-8")
+
+    for stroka in file:
+        dannye = stroka.strip().split("\t")
+
+        if len(dannye) >= 3:
+            nazvanie = dannye[0]
+            organizm = dannye[1]
+            cepochka = raskodirovat("".join(dannye[2:]))
+
+            # В список добавляем название, организм и цепочку
+            belki.append([nazvanie, organizm, cepochka])
+
+    file.close()
+    return belki
