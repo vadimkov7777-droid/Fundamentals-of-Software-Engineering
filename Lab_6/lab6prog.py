@@ -280,3 +280,37 @@ def visualize_data(users, workouts):
     plt.tight_layout()
 
     plt.show()
+
+
+def main():
+    users = load_users_data()
+    workouts = load_workouts_data()
+
+    for user in users:
+        for workout in workouts:
+            if user["user_id"] == workout["user_id"]:
+                user["workouts"].append(workout)
+
+    get_stats(users, workouts)
+    analyze_user_activity(users)
+    analyze_workout_types(workouts)
+
+    user_name = input("\nВведите имя пользователя для анализа: ")
+
+    found_user = None
+
+    for user in users:
+        if user["name"].lower() == user_name.lower():
+            found_user = user
+            break
+
+    if found_user is not None:
+        user_workouts = find_user_workouts(users, user_name)
+        analyze_user(found_user, user_workouts)
+    else:
+        print("Пользователь не найден.")
+
+    visualize_data(users, workouts)
+
+
+main()
