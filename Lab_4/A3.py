@@ -26,5 +26,18 @@ for paket in pakety:
     else:
         seriya = 0
 
+protsent_poter = poteryano / vsego * 100
+
+if protsent_poter <= 1:
+    kachestvo = "отличное"
+elif protsent_poter <= 5:
+    kachestvo = "хорошее"
+elif protsent_poter <= 10:
+    kachestvo = "удовлетворительное"
+elif protsent_poter <= 20:
+    kachestvo = "плохое"
+else:
+    kachestvo = "критическое состояние сети"
+
 
 
