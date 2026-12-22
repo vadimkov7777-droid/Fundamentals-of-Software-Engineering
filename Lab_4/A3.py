@@ -1,0 +1,15 @@
+while True:
+    pakety = input("Введите последовательность из 0 и 1 (минимум 5 символов): ")
+
+    oshibka = False
+    for simvol in pakety:
+        if simvol != '0' and simvol != '1':
+            oshibka = True
+
+    if len(pakety) < 5:
+        print("Длина строки должна быть не меньше 5!")
+    elif oshibka:
+        print("Неверный ввод. Используйте только символы '0' и '1'!")
+    else:
+        break
+
