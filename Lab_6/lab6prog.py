@@ -161,3 +161,122 @@ def analyze_user(user, workouts):
                 lyubimyy_tip = tip
 
         print("Любимый тип тренировки:", lyubimyy_tip)
+
+def visualize_data(users, workouts):
+    tipy = {}
+
+    for workout in workouts:
+        tip = workout["type"]
+
+        if tip not in tipy:
+            tipy[tip] = 0
+
+        tipy[tip] += 1
+
+    plt.figure(figsize=(8, 6))
+    plt.pie(tipy.values(), labels=tipy.keys(), autopct="%1.1f%%")
+    plt.title("Распределение типов тренировок")
+    plt.tight_layout()
+
+    users_sorted = users[:]
+
+    for i in range(len(users_sorted)):
+        for j in range(i + 1, len(users_sorted)):
+            if len(users_sorted[j]["workouts"]) > len(users_sorted[i]["workouts"]):
+                users_sorted[i], users_sorted[j] = users_sorted[j], users_sorted[i]
+
+    imena = []
+    aktivnost = []
+
+    for user in users_sorted:
+        imena.append(user["name"])
+        aktivnost.append(len(user["workouts"]))
+
+    plt.figure(figsize=(10, 6))
+    plt.bar(imena, aktivnost)
+    plt.title("Активность пользователей (количество тренировок)")
+    plt.xlabel("Пользователи")
+    plt.ylabel("Количество тренировок")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+
+    kalorii_po_tipu = {}
+    vremya_po_tipu = {}
+
+    for workout in workouts:
+        tip = workout["type"]
+
+        if tip not in kalorii_po_tipu:
+            kalorii_po_tipu[tip] = 0
+            vremya_po_tipu[tip] = 0
+
+        kalorii_po_tipu[tip] += workout["calories"]
+        vremya_po_tipu[tip] += workout["duration"]
+
+    imena = []
+    effektivnost = []
+
+    for tip in kalorii_po_tipu:
+        if vremya_po_tipu[tip] > 0:
+            imena.append(tip)
+            effektivnost.append(
+                round(kalorii_po_tipu[tip] / vremya_po_tipu[tip], 2)
+            )
+
+    plt.figure(figsize=(9, 6))
+    plt.bar(imena, effektivnost)
+    plt.title("Эффективность тренировок (калории/минуту)")
+    plt.xlabel("Тип тренировки")
+    plt.ylabel("Калории в минуту")
+    plt.xticks(rotation=30)
+    plt.tight_layout()
+
+    imena = []
+    kalorii = []
+    uroven = []
+
+    for user in users:
+        summa = 0
+
+        for workout in user["workouts"]:
+            summa += workout["calories"]
+
+        imena.append(user["name"])
+        kalorii.append(summa)
+        uroven.append(user["fitness_level"].lower())
+
+    for i in range(len(kalorii)):
+        for j in range(i + 1, len(kalorii)):
+            if kalorii[j] > kalorii[i]:
+                kalorii[i], kalorii[j] = kalorii[j], kalorii[i]
+                imena[i], imena[j] = imena[j], imena[i]
+                uroven[i], uroven[j] = uroven[j], uroven[i]
+
+    cveta_urovney = {
+        "продвинутый": "red",
+        "средний": "orange",
+        "начальный": "green"
+    }
+
+    cveta = []
+
+    for level in uroven:
+        cveta.append(cveta_urovney.get(level, "gray"))
+
+    plt.figure(figsize=(10, 6))
+    plt.bar(imena, kalorii, color=cveta)
+    plt.title("Сравнение пользователей по общим затраченным калориям")
+    plt.xlabel("Пользователи")
+    plt.ylabel("Общее количество калорий")
+    plt.xticks(rotation=45)
+
+    legenda = [
+        Patch(color="red", label="Продвинутый"),
+        Patch(color="orange", label="Средний"),
+        Patch(color="green", label="Начальный")
+    ]
+
+    plt.legend(handles=legenda)
+    plt.tight_layout()
+
+    plt.show()
