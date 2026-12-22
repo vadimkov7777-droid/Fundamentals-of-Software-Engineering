@@ -41,3 +41,13 @@ def nayti_belok(belki, nazvanie):
             return belok
 
     return None
+
+def poisk(belki, posledovatelnost):
+    posledovatelnost = raskodirovat(posledovatelnost)
+    naydeno = []
+
+    for belok in belki:
+        if posledovatelnost in belok[2]:
+            naydeno.append(belok)
+
+    return naydeno
