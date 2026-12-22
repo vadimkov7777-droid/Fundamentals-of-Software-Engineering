@@ -39,5 +39,12 @@ elif protsent_poter <= 20:
 else:
     kachestvo = "критическое состояние сети"
 
+print(f"Общее количество пакетов: {vsego}")
+print(f"Количество потерянных пакетов: {poteryano}")
+print(f"Длина самой длинной последовательности потерянных пакетов: {samaya_dlinnaya}")
+print(f"Процент потерь: {protsent_poter:.1f}%")
+print(f"Качество связи: {kachestvo}")
+
+
 
 
