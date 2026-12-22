@@ -25,3 +25,12 @@ tolko_tsifry = True
     for simvol in nomer:
         if simvol not in "0123456789":
             tolko_tsifry = False
+
+if not tolko_tsifry:
+        print("Номер должен содержать только цифры (пробелы и дефисы допустимы).")
+    elif len(nomer) < 13 or len(nomer) > 19:
+        print("Длина номера должна быть от 13 до 19 цифр.")
+    elif proverka_luna(nomer):
+        print("Номер корректен.")
+    else:
+        print("Номер не прошёл проверку по алгоритму Луна.")
