@@ -13,3 +13,8 @@ while True:
     else:
         break
 
+vsego = len(pakety)
+poteryano = pakety.count('0')
+
+
+
