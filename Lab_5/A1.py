@@ -1,3 +1,4 @@
+tekst = input("Введите текст: ")
 def ubrat_skobki(stroka):
     novaya_stroka = ""
     uroven = 0
