@@ -16,5 +16,15 @@ while True:
 vsego = len(pakety)
 poteryano = pakety.count('0')
 
+seriya = 0
+samaya_dlinnaya = 0
+for paket in pakety:
+    if paket == '0':
+        seriya = seriya + 1
+        if seriya > samaya_dlinnaya:
+            samaya_dlinnaya = seriya
+    else:
+        seriya = 0
+
 
 
