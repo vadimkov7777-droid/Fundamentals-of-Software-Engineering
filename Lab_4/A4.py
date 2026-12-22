@@ -1,0 +1,16 @@
+def proverka_luna(nomer):
+    summa = 0
+    vtoraya = False  # каждую вторую цифру справа нужно удвоить
+
+    # идём по цифрам с конца номера к началу
+    for i in range(len(nomer) - 1, -1, -1):
+        tsifra = int(nomer[i])
+        if vtoraya:
+            tsifra = tsifra * 2
+            if tsifra > 9:
+                tsifra = tsifra - 9
+        summa = summa + tsifra
+        vtoraya = not vtoraya
+
+    return summa % 10 == 0
+
