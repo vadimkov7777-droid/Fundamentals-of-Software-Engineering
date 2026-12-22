@@ -51,3 +51,19 @@ def poisk(belki, posledovatelnost):
             naydeno.append(belok)
 
     return naydeno
+
+def sravnit_belki(belok1, belok2):
+    cepochka1 = belok1[2]
+    cepochka2 = belok2[2]
+
+    razlichiya = 0
+    dlina = min(len(cepochka1), len(cepochka2))
+
+    for i in range(dlina):
+        if cepochka1[i] != cepochka2[i]:
+            razlichiya = razlichiya + 1
+
+    # Если длины разные, учитываем оставшиеся символы
+    razlichiya = razlichiya + abs(len(cepochka1) - len(cepochka2))
+
+    return razlichiya
