@@ -34,3 +34,10 @@ def prochitat_belki():
 
     file.close()
     return belki
+
+def nayti_belok(belki, nazvanie):
+    for belok in belki:
+        if belok[0].lower() == nazvanie.lower():
+            return belok
+
+    return None
