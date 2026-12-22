@@ -17,3 +17,13 @@ for nomer in range(1, kolichestvo + 1):
     a = random.randint(2, 9)
     b = random.randint(2, 9)
     print(f"Вопрос {nomer}/{kolichestvo}")
+
+vremya_nachala = time.time()
+while True:
+    try:
+        otvet = int(input(f"{a} × {b} = "))
+        break
+    except ValueError:
+        print("Пожалуйста, введите целое число!")
+vremya_otveta = time.time() - vremya_nachala
+obshchee_vremya = obshchee_vremya + vremya_otveta
