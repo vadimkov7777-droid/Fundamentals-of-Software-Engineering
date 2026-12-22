@@ -21,3 +21,7 @@ while True:
         break
     nomer = nomer.replace(" ", "").replace("-", "")
 
+tolko_tsifry = True
+    for simvol in nomer:
+        if simvol not in "0123456789":
+            tolko_tsifry = False
