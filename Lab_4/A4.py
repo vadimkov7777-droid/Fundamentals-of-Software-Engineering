@@ -14,3 +14,10 @@ def proverka_luna(nomer):
 
     return summa % 10 == 0
 
+while True:
+    nomer = input("\nВведите номер карты (пустая строка — выход): ")
+    if nomer == "":
+        print("До свидания!")
+        break
+    nomer = nomer.replace(" ", "").replace("-", "")
+
