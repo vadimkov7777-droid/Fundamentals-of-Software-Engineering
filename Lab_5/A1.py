@@ -12,3 +12,5 @@ def ubrat_skobki(stroka):
             novaya_stroka = novaya_stroka + bukva
 
     return " ".join(novaya_stroka.split())
+
+print("Результат:", ubrat_skobki(tekst))
